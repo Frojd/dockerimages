@@ -34,7 +34,7 @@ jobs:
         working-directory: ${{ matrix.docker-image }}
 
       - name: smoke test ${{ matrix.docker-image }}
-        run: docker run --rm ghcr.io/frojd/dockerimages/${{ matrix.docker-image }}:latest wp --allow-root --version
+        run: docker run --rm ghcr.io/frojd/dockerimages/${{ matrix.docker-image }}:latest wp --version
 
       - name: push ${{ matrix.docker-image }}
         run: make push

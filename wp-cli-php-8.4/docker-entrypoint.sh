@@ -7,8 +7,10 @@ if [ "$(printf %c "$1")" = '-' ]; then
 elif [ "$1" = 'wp' ]; then
   set -- /sbin/tini -- "$@"
 # check if the first argument passed in matches a known command
-elif $(/bin/wp --allow-root cli has-command "$1"); then
-  set -- /sbin/tini -- wp --allow-root "$@"
+# (`help` works without a WordPress install, `has-command` also finds plugin commands but needs a loadable site)
+elif /bin/wp --path=/dev/null help "$1" >/dev/null 2>&1 \
+  || /bin/wp cli has-command "$1" >/dev/null 2>&1; then
+  set -- /sbin/tini -- wp "$@"
 fi
 
 exec "$@"
